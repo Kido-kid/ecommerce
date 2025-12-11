@@ -1,0 +1,227 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background:  #f4f4f4;
+    color: #333;
+}
+
+header{
+    background: #333;
+    color: aliceblue;
+    /* padding: 15px; */
+    justify-items: center;
+
+    display: flex;              
+    justify-content: center;    
+    align-items: center;       
+    gap: 20px;                  
+    padding: 15px;
+
+    justify-content: center;
+   
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+
+header a{
+  text-decoration: none;
+  color: #f0f0f0;
+}
+
+header a:hover{
+  color: #12cd9b;
+
+}
+main {
+  padding-top: 70px;        
+}
+header h1:hover{
+    color: red;
+    animation: bulge 5s infinite;
+}
+.product{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 40px;
+    background: #fff;
+    margin: 20px;
+    border-radius: 8px;
+}
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-image {
+  width: 400px;
+  height: 250px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: background 0.3s ease;
+}
+
+.thumbnails {
+  margin-top: 15px;
+}
+.thumbnails img {
+  width: 80px;
+  margin: 5px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border 0.3s ease;
+}
+.thumbnails img:focus {
+  border: 2px solid #007bff;
+}
+.details h2{
+    margin-top: 0;
+
+}
+.description {
+  margin: 15px 0;
+}
+
+.pricing {
+  margin: 20px 0;
+}
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #007bff;
+}
+.discount {
+  background: #ff4d4d;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-left: 10px;
+  font-size: 0.9rem;
+}
+.old-price {
+  text-decoration: line-through;
+  color: #777;
+  margin-left: 10px;
+}
+.cart-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.cart-btn:hover {
+  background: #0056b3;
+  transform: scale(1.05);
+}
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.specs caption {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.specs th, .specs td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+.specs th {
+  background: #f0f0f0;
+  text-align: left;
+}
+.footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+@keyframes bulge {
+                0%   { transform: scale(0.8); }
+                30%  { transform: scale(0.8); color: blue} 
+                50%  { transform: scale(0.8); color: #FFA500; } 
+                70%  { transform: scale(0.8); color: orangered }
+                100% { transform: scale(0.8); }
+            }
+.laptop .main-image {
+  background: url("images/l2.avif") center/cover no-repeat;
+}
+
+.gallery.laptop:has(.thumb1:focus) .main-image {
+  background: url("images/l1.avif") center/cover no-repeat;
+}
+
+.gallery.laptop:has(.thumb2:focus) .main-image {
+  background: url("images/l2.avif") center/cover no-repeat;
+}
+
+.gallery.laptop:has(.thumb3:focus) .main-image {
+  background: url("images/l3.avif") center/cover no-repeat;
+}
+
+.phone .main-image{
+    background: url("images/nothing2.webp") center/cover no-repeat;
+}
+
+.gallery.phone:has(.thumb1:focus) .main-image {
+  background: url("images/nothing1.webp") center/cover no-repeat;
+}
+
+.gallery.phone:has(.thumb2:focus) .main-image {
+  background: url("images/nothing2.webp") center/cover no-repeat;
+}
+
+.gallery.phone:has(.thumb3:focus) .main-image {
+  background: url("images/nothing3.webp") center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+  .product {
+    grid-template-columns: 1fr;   /* single column */
+    padding: 20px;
+  }
+
+  .gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .main-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  .thumbnails img {
+    width: 60px;
+    margin: 4px;
+  }
+
+  .details {
+    text-align: center;
+  }
+
+  .specs {
+    font-size: 0.9rem;
+  }
+}
